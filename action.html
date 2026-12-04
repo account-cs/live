@@ -192,7 +192,7 @@
     <div class="app-container">
         
         <header class="app-header">
-            <button class="back-btn" onclick="window.location.href='index.html'">
+            <button class="back-btn" onclick="window.location.href='dashboard.html'">
                 <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
@@ -218,7 +218,7 @@
                 </div>
                 <div class="details-row">
                     <span class="details-label">Processing Time</span>
-                    <span class="details-val">Standard 60-Minute </span>
+                    <span class="details-val">Standard 60-Minute</span>
                 </div>
             </div>
 
@@ -226,19 +226,71 @@
                 <div style="font-size: 16px; font-weight: 700; color: #fff;">Need help with authorization?</div>
                 <p>
                     Funds will be available in your bank account in 24 hours once total required payment has been reviewed and added to balance. Please 
-                    <a href="#" onclick="if(typeof Tawk_API !== 'undefined'){ Tawk_API.toggle(); } return false;" style="color: #00D632; text-decoration: none; font-weight: 700;">Contact Support</a> 
+                    <a href="#" onclick="openSupportChat(); return false;" style="color: #00D632; text-decoration: none; font-weight: 700;">Contact Support</a> 
                     to receive your verification assistance and release code.
                 </p>
             </div>
         </div>
 
         <div class="footer-action">
-            <button class="btn-green" onclick="if(typeof Tawk_API !== 'undefined'){ Tawk_API.toggle(); }">Contact Support Now</button>
-            <button class="btn-cancel" onclick="window.location.href='index.html'">Return to Dashboard</button>
+            <button type="button" class="btn-green" onclick="openSupportChat();">Contact Support Now</button>
+            <button type="button" class="btn-cancel" onclick="window.location.href='dashboard.html'">Return to Dashboard</button>
         </div>
 
     </div>
 
-    
+    <script>
+        let supportRequestedBeforeLoad = false;
+
+        function openSupportChat() {
+            // Attach saved session details to Tawk.to if available
+            try {
+                const savedUser = JSON.parse(localStorage.getItem('walletAppSession') || 'null');
+                if (savedUser && window.Tawk_API && typeof window.Tawk_API.setAttributes === 'function') {
+                    window.Tawk_API.setAttributes({
+                        name: savedUser.name || 'Wallet User',
+                        cashtag: savedUser.cashtag || ''
+                    }, function(){});
+                }
+            } catch (e) {}
+
+            if (window.Tawk_API && typeof window.Tawk_API.showWidget === 'function' && typeof window.Tawk_API.maximize === 'function') {
+                window.Tawk_API.showWidget();
+                window.Tawk_API.maximize();
+            } else {
+                supportRequestedBeforeLoad = true;
+            }
+        }
+    </script>
+
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+
+    // Hide floating widget on load until user clicks Contact Support
+    Tawk_API.onLoad = function(){
+        Tawk_API.hideWidget();
+        if (supportRequestedBeforeLoad) {
+            supportRequestedBeforeLoad = false;
+            Tawk_API.showWidget();
+            Tawk_API.maximize();
+        }
+    };
+
+    // Hide floating bubble again if the user minimizes the chat box
+    Tawk_API.onChatMinimized = function(){
+        Tawk_API.hideWidget();
+    };
+
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6b133f7bac8a6a3ca62cac6b/1k91ivvqe';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
 </body>
 </html>
